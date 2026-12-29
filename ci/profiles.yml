@@ -1,0 +1,14 @@
+# PR のビルド確認用。公開ストレージには書かず、手元の DuckDB ファイルに作る
+hm_land_registry:
+  target: default
+  outputs:
+    default:
+      type: duckdb
+      path: target/hm_land_registry.duckdb
+      schema: main
+      threads: 1
+      settings:
+        threads: 2
+        memory_limit: 8GB
+        max_temp_directory_size: 8GB
+        preserve_insertion_order: false

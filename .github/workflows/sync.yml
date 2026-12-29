@@ -1,0 +1,18 @@
+name: Apply
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      dataset_name: hm_land_registry
+      create_dataset: public
+      timeout_minutes: 180

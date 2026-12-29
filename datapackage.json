@@ -1,0 +1,77 @@
+{
+  "name": "hm_land_registry",
+  "title": {
+    "ja": "イングランドとウェールズの住宅売買価格",
+    "en": "Residential sale prices in England and Wales"
+  },
+  "description": {
+    "ja": "HM Land Registry の1995年以降の売買を ONS の地域別に集計。1行は地域・暦年・取引区分・住宅種類・新旧別の件数と名目価格（英ポンド）。10件未満は価格を伏せます。\n\nContains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0.\nContains OS data © Crown copyright and database right 2026\nContains Royal Mail data © Royal Mail copyright and database right 2026\nSource: Office for National Statistics licensed under the Open Government Licence v.3.0",
+    "en": "Annual counts and nominal GBP quartiles by area, category, property type and build status since 1995. Prices are withheld below ten sales.\n\nContains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0.\nContains OS data © Crown copyright and database right 2026\nContains Royal Mail data © Royal Mail copyright and database right 2026\nSource: Office for National Statistics licensed under the Open Government Licence v.3.0"
+  },
+  "topics": {
+    "ja": [
+      "住宅",
+      "売買価格",
+      "イングランド",
+      "ウェールズ"
+    ],
+    "en": [
+      "housing",
+      "sale prices",
+      "England",
+      "Wales"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "GB"
+  ],
+  "licenses": [
+    {
+      "id": "ogl-uk-3.0",
+      "title": "Open Government Licence v3.0",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "commercial_use": true,
+      "share_alike": false,
+      "attribution_required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "price_paid",
+      "title": "HM Land Registry Price Paid Data",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
+    },
+    {
+      "id": "directory",
+      "title": "ONS Postcode Directory November 2026",
+      "url": "https://www.arcgis.com/home/item.html?id=c30935856807445cb57da840abf54b29"
+    }
+  ],
+  "contributors": [
+    {
+      "id": "hm_land_registry",
+      "title": "HM Land Registry",
+      "url": "https://www.gov.uk/government/organisations/land-registry",
+      "roles": [
+        "rightsHolder"
+      ]
+    },
+    {
+      "id": "ons",
+      "title": "Office for National Statistics",
+      "url": "https://www.ons.gov.uk/",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "update_frequency": "monthly",
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "df0b4436-9a57-4183-9dcc-4db06cbbfb28",
+  "repository": "https://github.com/queria-io/dataset-hm-land-registry",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

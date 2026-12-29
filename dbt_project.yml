@@ -1,0 +1,16 @@
+name: hm_land_registry
+version: '1.0.0'
+profile: hm_land_registry
+macro-paths: [macros, shared/macros]
+vars:
+  public_names: true
+models:
+  hm_land_registry:
+    +database: hm_land_registry
+    housing:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table

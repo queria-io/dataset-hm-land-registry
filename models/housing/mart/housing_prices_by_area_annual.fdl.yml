@@ -1,0 +1,111 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: housing.prices_by_area_annual
+title:
+  ja: 地域別の住宅売買件数と価格の四分位
+  en: Annual sales and price quartiles by area
+description:
+  ja: HM Land Registry の1995年以降の売買を ONS の地域別に集計。1行は地域・暦年・取引区分・住宅種類・新旧別の件数と名目価格（英ポンド）。10件未満は価格を伏せます。
+    ALLと内訳の二重計上に注意してください。
+  en: Annual counts and nominal GBP quartiles by area, category, property type and
+    build status since 1995. Prices are withheld below ten sales.
+sources:
+- price_paid
+- directory
+primary_key:
+- area_level
+- area_code
+- year
+- category
+- property_type
+- new_build
+columns:
+- name: area_level
+  title:
+    ja: 地域階層
+    en: Area level
+  description:
+    ja: lsoa（小地域）、local_authority（自治体）、england_and_wales（全域）
+- name: area_code
+  title:
+    ja: 地域コード
+    en: Area code
+  description:
+    ja: ONSのLSOA21・LAD26コードまたは全域GB-EW
+- name: year
+  title:
+    ja: 売買年
+    en: Year
+  description:
+    ja: 譲渡証書の日付の暦年（西暦）
+- name: category
+  title:
+    ja: 売買区分
+    en: Category
+  description:
+    ja: Aは通常、Bは追加（2013年10月から識別）
+- name: property_type
+  title:
+    ja: 住宅の種類
+    en: Property type
+  description:
+    ja: D一戸建て、S二戸一、T長屋、F集合住宅、ALLは4種合計
+- name: new_build
+  title:
+    ja: 新築区分
+    en: New build
+  description:
+    ja: Y新築、N中古、ALLは両方
+- name: sales
+  title:
+    ja: 売買件数
+    en: Sales
+  description:
+    ja: 当年に売買された件数（件）
+- name: threshold
+  title:
+    ja: 価格表示の下限
+    en: Threshold
+  description:
+    ja: 当年の同一区分で10件
+- name: is_suppressed
+  title:
+    ja: 価格の非表示
+    en: Is suppressed
+  description:
+    ja: 当年の件数が下限未満なら真
+- name: lower_quartile_gbp
+  title:
+    ja: 第1四分位
+    en: Lower quartile gbp
+  description:
+    ja: 当年の名目売買価格の25百分位（英ポンド）
+- name: median_price_gbp
+  title:
+    ja: 中央値
+    en: Median price gbp
+  description:
+    ja: 当年の名目売買価格の50百分位（英ポンド）
+- name: upper_quartile_gbp
+  title:
+    ja: 第3四分位
+    en: Upper quartile gbp
+  description:
+    ja: 当年の名目売買価格の75百分位（英ポンド）
+- name: release_month
+  title:
+    ja: 集計対象の最終月
+    en: Release month
+  description:
+    ja: 原典の対象月の初日（日付）
+- name: is_provisional
+  title:
+    ja: 登録途上
+    en: Is provisional
+  description:
+    ja: 最後の2か月を含む年は真。以前の年にも訂正あり
+- name: source_url
+  title:
+    ja: 出典
+    en: Source url
+  description:
+    ja: HM Land Registryの売買価格の原本一覧（URL）
